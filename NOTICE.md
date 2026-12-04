@@ -160,6 +160,7 @@ terms and conditions of the component's license.
 | [`ansi-regex`](https://github.com/chalk/ansi-regex) | MIT |
 | [`ansi-styles`](https://github.com/chalk/ansi-styles) | MIT |
 | [`anymatch`](https://github.com/micromatch/anymatch) | ISC |
+| [`anynum`](https://github.com/NaturalIntelligence/anynum) | MIT |
 | [`argparse`](https://github.com/nodeca/argparse) | PSF-2.0 |
 | [`babel-jest`](https://github.com/jestjs/jest) | MIT |
 | [`babel-plugin-istanbul`](https://github.com/istanbuljs/babel-plugin-istanbul) | BSD-3-Clause |
@@ -225,7 +226,6 @@ terms and conditions of the component's license.
 | [`find-up`](https://github.com/sindresorhus/find-up) | MIT |
 | [`flat-cache`](https://github.com/jaredwray/cacheable) | MIT |
 | [`flatted`](https://github.com/WebReflection/flatted) | ISC |
-| [`foreground-child`](https://github.com/tapjs/foreground-child) | ISC |
 | [`gensync`](https://github.com/loganfsmyth/gensync) | MIT |
 | [`get-caller-file`](https://github.com/stefanpenner/get-caller-file) | ISC |
 | [`get-package-type`](https://github.com/cfware/get-package-type) | MIT |
@@ -251,13 +251,13 @@ terms and conditions of the component's license.
 | [`is-generator-fn`](https://github.com/sindresorhus/is-generator-fn) | MIT |
 | [`is-glob`](https://github.com/micromatch/is-glob) | MIT |
 | [`is-stream`](https://github.com/sindresorhus/is-stream) | MIT |
+| [`is-unsafe`](https://github.com/NaturalIntelligence/is-unsafe) | MIT |
 | [`isexe`](https://github.com/isaacs/isexe) | ISC |
 | [`istanbul-lib-coverage`](https://github.com/istanbuljs/istanbuljs) | BSD-3-Clause |
 | [`istanbul-lib-instrument`](https://github.com/istanbuljs/istanbuljs) | BSD-3-Clause |
 | [`istanbul-lib-report`](https://github.com/istanbuljs/istanbuljs) | BSD-3-Clause |
 | [`istanbul-lib-source-maps`](https://github.com/istanbuljs/istanbuljs) | BSD-3-Clause |
 | [`istanbul-reports`](https://github.com/istanbuljs/istanbuljs) | BSD-3-Clause |
-| [`jackspeak`](https://github.com/isaacs/jackspeak) | BlueOak-1.0.0 |
 | [`jest-changed-files`](https://github.com/jestjs/jest) | MIT |
 | [`jest-circus`](https://github.com/jestjs/jest) | MIT |
 | [`jest-cli`](https://github.com/jestjs/jest) | MIT |
@@ -303,7 +303,7 @@ terms and conditions of the component's license.
 | [`mimic-fn`](https://github.com/sindresorhus/mimic-fn) | MIT |
 | [`minimatch`](https://github.com/isaacs/minimatch) | BlueOak-1.0.0 |
 | [`minimist`](https://github.com/minimistjs/minimist) | MIT |
-| [`minipass`](https://github.com/isaacs/minipass) | ISC |
+| [`minipass`](https://github.com/isaacs/minipass) | BlueOak-1.0.0 |
 | [`ms`](https://github.com/vercel/ms) | MIT |
 | [`napi-postinstall`](https://github.com/un-ts/napi-postinstall) | MIT |
 | [`natural-compare`](https://github.com/litejs/natural-compare-lite) | MIT |
@@ -319,7 +319,6 @@ terms and conditions of the component's license.
 | [`p-limit`](https://github.com/sindresorhus/p-limit) | MIT |
 | [`p-locate`](https://github.com/sindresorhus/p-locate) | MIT |
 | [`p-try`](https://github.com/sindresorhus/p-try) | MIT |
-| [`package-json-from-dist`](https://github.com/isaacs/package-json-from-dist) | BlueOak-1.0.0 |
 | [`parse-json`](https://github.com/sindresorhus/parse-json) | MIT |
 | [`path-exists`](https://github.com/sindresorhus/path-exists) | MIT |
 | [`path-expression-matcher`](https://github.com/NaturalIntelligence/path-expression-matcher) | MIT |
