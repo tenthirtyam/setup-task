@@ -30,6 +30,7 @@
     "@actions/core": "^3.0.1",
     "@actions/exec": "^3.0.0",
     "@actions/tool-cache": "^4.0.0",
+    "@actions/glob": "file:vendor/actions-glob",
     "js-yaml": "^5.6.1"
   },
   "devDependencies": {
@@ -53,7 +54,7 @@
     "glob": "^14.0.9",
     "undici": "^6.29.2",
     "js-yaml": "$js-yaml",
-    "@actions/glob": "^0.7.0",
+    "@actions/glob": "file:vendor/actions-glob",
     "minimatch": "^11.0.26",
     "cross-spawn": "^7.1.2",
     "fast-xml-parser": "^5.12.2",

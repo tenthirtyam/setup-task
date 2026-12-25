@@ -1,0 +1,24 @@
+{
+  "name": "@actions/glob",
+  "version": "0.7.1",
+  "description": "Patched @actions/glob 0.7.0 with a linear globEscape and minimatch 11 partialMatch.",
+  "license": "MIT",
+  "type": "module",
+  "main": "lib/glob.js",
+  "types": "lib/glob.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/glob.d.ts",
+      "import": "./lib/glob.js"
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/actions/toolkit.git",
+    "directory": "packages/glob"
+  },
+  "dependencies": {
+    "@actions/core": "^3.0.0",
+    "minimatch": "^10.2.5"
+  }
+}
