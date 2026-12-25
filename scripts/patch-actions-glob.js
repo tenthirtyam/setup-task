@@ -12,36 +12,37 @@
 const fs = require('fs');
 const path = require('path');
 
-// @actions/glob 0.7.0 calls Minimatch#matchOne(), which minimatch 11 removed.
-// Partial matching is still available as Minimatch#match(path, true). Patterns
-// are stored with forward slashes, so Windows paths are normalized first.
+// @actions/glob 0.7.0 calls Minimatch#matchOne(), which minimatch 11 removed,
+// and globEscape() uses a quadratic lookahead. The vendored package already
+// contains both fixes. If npm installs the upstream package instead, copy the
+// patched module over it.
 const patternFile = path.resolve(
   __dirname,
   '../node_modules/@actions/glob/lib/internal-pattern.js'
 );
-const patchedMarker = 'this.minimatch.match(IS_WINDOWS ? itemPath.replace(';
-const patchedReturn =
-  "return this.minimatch.match(IS_WINDOWS ? itemPath.replace(/\\\\/g, '/') : itemPath, true);";
+const vendorPatternFile = path.resolve(__dirname, '../vendor/actions-glob/lib/internal-pattern.js');
+const patchedMatchMarker = 'this.minimatch.match(IS_WINDOWS ? itemPath.replace(';
+const patchedGlobEscapeMarker = 'lastCloser >= k + 2';
+
+if (!fs.existsSync(vendorPatternFile)) {
+  console.error(`Missing ${vendorPatternFile}.`);
+  process.exit(1);
+}
 
 if (!fs.existsSync(patternFile)) {
   console.error(`Missing ${patternFile}. Install dependencies first.`);
   process.exit(1);
 }
 
-const lines = fs.readFileSync(patternFile, 'utf8').split('\n');
-const matchOneIndex = lines.findIndex(line => line.includes('this.minimatch.matchOne('));
+const installedRealPath = fs.realpathSync(patternFile);
+const vendorRealPath = fs.realpathSync(vendorPatternFile);
 
-if (matchOneIndex === -1) {
-  if (lines.some(line => line.includes(patchedMarker))) {
-    process.exit(0);
-  }
-
-  console.error(
-    '@actions/glob no longer calls minimatch.matchOne, and the minimatch 11 patch was not found.'
-  );
-  process.exit(1);
+if (installedRealPath !== vendorRealPath) {
+  fs.copyFileSync(vendorPatternFile, patternFile);
 }
 
-const indent = lines[matchOneIndex].match(/^\s*/)[0];
-lines[matchOneIndex] = `${indent}${patchedReturn}`;
-fs.writeFileSync(patternFile, `${lines.join('\n')}`);
+const source = fs.readFileSync(patternFile, 'utf8');
+if (!source.includes(patchedMatchMarker) || !source.includes(patchedGlobEscapeMarker)) {
+  console.error('@actions/glob is missing the required local patches.');
+  process.exit(1);
+}
