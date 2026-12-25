@@ -127,7 +127,6 @@ terms and conditions of the component's license.
 | [`@types/babel__generator`](https://github.com/DefinitelyTyped/DefinitelyTyped) | MIT |
 | [`@types/babel__template`](https://github.com/DefinitelyTyped/DefinitelyTyped) | MIT |
 | [`@types/babel__traverse`](https://github.com/DefinitelyTyped/DefinitelyTyped) | MIT |
-| [`@types/esrecurse`](https://github.com/DefinitelyTyped/DefinitelyTyped) | MIT |
 | [`@types/estree`](https://github.com/DefinitelyTyped/DefinitelyTyped) | MIT |
 | [`@types/istanbul-lib-coverage`](https://github.com/DefinitelyTyped/DefinitelyTyped) | MIT |
 | [`@types/istanbul-lib-report`](https://github.com/DefinitelyTyped/DefinitelyTyped) | MIT |
@@ -208,7 +207,6 @@ terms and conditions of the component's license.
 | [`eslint`](https://github.com/eslint/eslint) | MIT |
 | [`espree`](https://github.com/eslint/js) | BSD-2-Clause |
 | [`esquery`](https://github.com/estools/esquery) | BSD-3-Clause |
-| [`esrecurse`](https://github.com/estools/esrecurse) | BSD-2-Clause |
 | [`estraverse`](https://github.com/estools/estraverse) | BSD-2-Clause |
 | [`esutils`](https://github.com/estools/esutils) | BSD-2-Clause |
 | [`events`](https://github.com/Gozala/events) | MIT |
