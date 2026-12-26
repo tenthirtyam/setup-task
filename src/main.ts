@@ -9,6 +9,7 @@
 
 import * as core from '@actions/core';
 import * as exec from '@actions/exec';
+import * as io from '@actions/io';
 import * as path from 'path';
 import * as fs from 'fs';
 import * as yaml from 'js-yaml';
@@ -113,19 +114,30 @@ function getTaskOptions(): TaskOptions {
 }
 
 /**
+ * Find Task on the PATH.
+ *
+ * Uses @actions/io rather than the `which` command: on Windows runners `which`
+ * comes from Git Bash and prints a POSIX path without the `.exe` extension
+ * (such as /tmp/task-runner/task), which Node cannot execute.
+ * @returns The native path to Task, or an empty string when it is not found.
+ */
+async function findTask(): Promise<string> {
+  return io.which('task', false);
+}
+
+/**
  * Check if Task is already installed.
  */
 async function isTaskInstalled(): Promise<boolean> {
   logger.debug('Checking if Task is already installed...');
 
-  try {
-    await exec.exec('which', ['task']);
+  const taskPath = await findTask();
+  if (taskPath) {
     logger.info('Task is already installed.');
     return true;
-  } catch {
-    logger.debug('Task is not installed yet. Proceeding with installation.');
-    return false;
   }
+  logger.debug('Task is not installed yet. Proceeding with installation.');
+  return false;
 }
 
 /**
@@ -173,8 +185,7 @@ async function run(): Promise<void> {
       })();
     } else {
       // If already installed, retrieve the path.
-      const { stdout } = await exec.getExecOutput('which', ['task'], { silent: true });
-      taskPath = stdout.trim();
+      taskPath = await findTask();
       logger.info(`Using existing Task installation at: ${taskPath}`);
     }
 
@@ -186,7 +197,7 @@ async function run(): Promise<void> {
     logger.setOutput('task-path', taskPath);
 
     // Verify the installation.
-    await verifyInstallation();
+    await verifyInstallation(taskPath);
 
     logger.info('Task setup completed successfully! 🎉');
   } catch (error) {
@@ -197,14 +208,13 @@ async function run(): Promise<void> {
 
 /**
  * Verify that Task is correctly installed
+ * @param taskPath Path to the Task executable that was installed or found
  */
-async function verifyInstallation(): Promise<void> {
+async function verifyInstallation(taskPath: string): Promise<void> {
   logger.info('Verifying Task installation...');
 
   try {
-    // Get the installation path.
-    const { stdout: taskPath } = await exec.getExecOutput('which', ['task'], { silent: true });
-    logger.info(`Task found at path: ${taskPath.trim()}`);
+    logger.info(`Task found at path: ${taskPath}`);
 
     let output = '';
 
@@ -216,11 +226,9 @@ async function verifyInstallation(): Promise<void> {
       }
     };
 
-    // Use the full path to the executable for verification.
-    const execPath = taskPath.trim();
-    logger.info(`Executing: ${execPath} --version`);
+    logger.info(`Executing: ${taskPath} --version`);
 
-    await exec.exec(execPath, ['--version'], options);
+    await exec.exec(taskPath, ['--version'], options);
 
     // Different versions may have different version output formats.
     // Some versions might output "Task version: X.Y.Z" while others might just output "X.Y.Z"
@@ -314,4 +322,4 @@ export function processEnvVars(inputValue: string): boolean {
   }
 }
 
-export { getTaskOptions, isTaskInstalled };
+export { getTaskOptions, isTaskInstalled, verifyInstallation };

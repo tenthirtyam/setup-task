@@ -45058,6 +45058,7 @@ class ExecState extends external_events_.EventEmitter {
 }
 //# sourceMappingURL=toolrunner.js.map
 ;// ./node_modules/@actions/exec/lib/exec.js
+/* unused harmony import specifier */ var StringDecoder;
 var exec_awaiter = (undefined && undefined.__awaiter) || function (thisArg, _arguments, P, generator) {
     function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
     return new (P || (P = Promise))(function (resolve, reject) {
@@ -45108,8 +45109,8 @@ function getExecOutput(commandLine, args, options) {
         let stdout = '';
         let stderr = '';
         //Using string decoder covers the case where a mult-byte character is split
-        const stdoutDecoder = new external_string_decoder_.StringDecoder('utf8');
-        const stderrDecoder = new external_string_decoder_.StringDecoder('utf8');
+        const stdoutDecoder = new StringDecoder('utf8');
+        const stderrDecoder = new StringDecoder('utf8');
         const originalStdoutListener = (_a = options === null || options === void 0 ? void 0 : options.listeners) === null || _a === void 0 ? void 0 : _a.stdout;
         const originalStdErrListener = (_b = options === null || options === void 0 ? void 0 : options.listeners) === null || _b === void 0 ? void 0 : _b.stderr;
         const stdErrListener = (data) => {
@@ -99612,6 +99613,7 @@ async function dist_cache_saveCache(taskPath, version) {
 
 
 
+
 const isVerbose = getInput('verbose') === 'true';
 const main_logger = {
     debug: (message) => {
@@ -99695,19 +99697,28 @@ function getTaskOptions() {
     };
 }
 /**
+ * Find Task on the PATH.
+ *
+ * Uses @actions/io rather than the `which` command: on Windows runners `which`
+ * comes from Git Bash and prints a POSIX path without the `.exe` extension
+ * (such as /tmp/task-runner/task), which Node cannot execute.
+ * @returns The native path to Task, or an empty string when it is not found.
+ */
+async function findTask() {
+    return which('task', false);
+}
+/**
  * Check if Task is already installed.
  */
 async function isTaskInstalled() {
     main_logger.debug('Checking if Task is already installed...');
-    try {
-        await exec('which', ['task']);
+    const taskPath = await findTask();
+    if (taskPath) {
         main_logger.info('Task is already installed.');
         return true;
     }
-    catch {
-        main_logger.debug('Task is not installed yet. Proceeding with installation.');
-        return false;
-    }
+    main_logger.debug('Task is not installed yet. Proceeding with installation.');
+    return false;
 }
 /**
  * Main function to run the GitHub Action.
@@ -99747,8 +99758,7 @@ async function run() {
         }
         else {
             // If already installed, retrieve the path.
-            const { stdout } = await getExecOutput('which', ['task'], { silent: true });
-            taskPath = stdout.trim();
+            taskPath = await findTask();
             main_logger.info(`Using existing Task installation at: ${taskPath}`);
         }
         // Add to PATH.
@@ -99757,7 +99767,7 @@ async function run() {
         // Set output for the action.
         main_logger.setOutput('task-path', taskPath);
         // Verify the installation.
-        await verifyInstallation();
+        await verifyInstallation(taskPath);
         main_logger.info('Task setup completed successfully! 🎉');
     }
     catch (error) {
@@ -99767,13 +99777,12 @@ async function run() {
 }
 /**
  * Verify that Task is correctly installed
+ * @param taskPath Path to the Task executable that was installed or found
  */
-async function verifyInstallation() {
+async function verifyInstallation(taskPath) {
     main_logger.info('Verifying Task installation...');
     try {
-        // Get the installation path.
-        const { stdout: taskPath } = await getExecOutput('which', ['task'], { silent: true });
-        main_logger.info(`Task found at path: ${taskPath.trim()}`);
+        main_logger.info(`Task found at path: ${taskPath}`);
         let output = '';
         const options = {
             listeners: {
@@ -99782,10 +99791,8 @@ async function verifyInstallation() {
                 }
             }
         };
-        // Use the full path to the executable for verification.
-        const execPath = taskPath.trim();
-        main_logger.info(`Executing: ${execPath} --version`);
-        await exec(execPath, ['--version'], options);
+        main_logger.info(`Executing: ${taskPath} --version`);
+        await exec(taskPath, ['--version'], options);
         // Different versions may have different version output formats.
         // Some versions might output "Task version: X.Y.Z" while others might just output "X.Y.Z"
         // Check if the output contains a version number.
