@@ -35,6 +35,32 @@ jobs:
         run: npm test
       - name: Build
         run: npm run build
+  test-os:
+    name: Test:${{ matrix.os }} (cache ${{ matrix.cache }})
+    needs: build-test
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        cache: [true, false]
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+      - name: Setup Task
+        id: setup
+        uses: ./
+        with:
+          version: ${{ env.TASK_VERSION }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          skip-cache: ${{ !matrix.cache }}
+      - name: Verify Task
+        run: |
+          echo "task-path: ${{ steps.setup.outputs.task-path }}"
+          task --version | grep "${{ env.TASK_VERSION }}"
   test-latest:
     name: Test:latest
     needs: build-test
