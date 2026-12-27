@@ -1,5 +1,7 @@
 # Notice
 
+Copyright 2025-2026 Ryan Johnson
+
 This product is licensed to you under the MIT License (the "License"). You may
 use this product freely, including the rights to use, copy, modify, merge,
 publish, distribute, sublicense, and/or sell copies of the product, subject to
