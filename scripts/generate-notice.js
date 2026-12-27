@@ -2,7 +2,7 @@
  * @license
  * SPDX-License-Identifier: MIT
  *
- * Copyright (c) 2025-2026 Ryan Johnson
+ * SPDX-FileCopyrightText: 2025-2026 Ryan Johnson
  */
 
 /* eslint-env node */
@@ -34,6 +34,8 @@ function writeToFile(filePath, content) {
 // Generate the introductory text.
 function generateIntroText() {
   return `# Notice
+
+Copyright 2025-2026 Ryan Johnson
 
 This product is licensed to you under the MIT License (the "License"). You may
 use this product freely, including the rights to use, copy, modify, merge,

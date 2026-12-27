@@ -1,5 +1,5 @@
-# Copyright (c) 2025-2026 Ryan Johnson
 # SPDX-License-Identifier: MIT
+# SPDX-FileCopyrightText: 2025-2026 Ryan Johnson
 
 # Taskfile for running development tasks, tests, linting, and build operations.
 

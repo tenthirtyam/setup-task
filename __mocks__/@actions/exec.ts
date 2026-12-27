@@ -2,7 +2,7 @@
  * @license
  * SPDX-License-Identifier: MIT
  *
- * Copyright (c) 2025-2026 Ryan Johnson
+ * SPDX-FileCopyrightText: 2025-2026 Ryan Johnson
  *
  * Mock for @actions/exec
  */
