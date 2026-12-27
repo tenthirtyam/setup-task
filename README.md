@@ -71,22 +71,23 @@ This action provides several options for customization:
 
 Refer to the `examples/` folder for usage scenarios.
 
-## Sponsor
-
-[![Sponsor](https://img.shields.io/badge/Sponsor-EA4AAA?style=for-the-badge&logo=githubsponsors&logoColor=white)][sponsor]&nbsp;&nbsp;
-[![Buy me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=white)][buy-me-a-coffee]
-
 ## License
 
-Copyright &copy; 2025-2026 Ryan Johnson
+Copyright © [Ryan Johnson][author].
 
 Licensed under the [MIT License][license].
 
 This GitHub Action includes various components with distinct copyright notices and license terms. Your use of these components is governed by their respective licenses. For a detailed list of components and their licenses, refer to the [NOTICE][notice].
 
-[task]: https://taskfile.dev
-[task-gh]: https://github.com/go-task/task
+## Sponsor
+
+[![Sponsor](https://img.shields.io/badge/Sponsor-EA4AAA?style=for-the-badge&logo=githubsponsors&logoColor=white)][sponsor]&nbsp;&nbsp;
+[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=white)][buy-me-a-coffee]
+
+[author]: https://github.com/tenthirtyam
+[buy-me-a-coffee]: https://buymeacoffee.com/tenthirtyam
 [license]: LICENSE
 [notice]: NOTICE.md
 [sponsor]: https://github.com/sponsors/tenthirtyam
-[buy-me-a-coffee]: https://buymeacoffee.com/tenthirtyam
+[task]: https://taskfile.dev
+[task-gh]: https://github.com/go-task/task
